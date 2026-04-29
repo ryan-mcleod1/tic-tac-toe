@@ -28,7 +28,6 @@
               "src/assets"
             ],
             "styles": [
-              "./node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css",
               "src/styles.scss"
             ],
             "scripts": []
@@ -68,12 +67,15 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "buildTarget": "tic-tac-toe:build"
+          },
           "configurations": {
             "production": {
-              "browserTarget": "tic-tac-toe:build:production"
+              "buildTarget": "tic-tac-toe:build:production"
             },
             "development": {
-              "browserTarget": "tic-tac-toe:build:development"
+              "buildTarget": "tic-tac-toe:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -81,7 +83,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "tic-tac-toe:build"
+            "buildTarget": "tic-tac-toe:build"
           }
         },
         "test": {
@@ -97,7 +99,6 @@
               "src/assets"
             ],
             "styles": [
-              "./node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css",
               "src/styles.scss"
             ],
             "scripts": []

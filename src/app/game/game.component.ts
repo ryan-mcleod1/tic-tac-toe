@@ -1,18 +1,20 @@
-import { style } from '@angular/animations';
-import { STRING_TYPE } from '@angular/compiler';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Gamelogic } from '../gamelogic';
+import { MatButtonModule } from '@angular/material/button';
 
 
 @Component({
   selector: 'app-game',
   templateUrl: './game.component.html',
   styleUrls: ['./game.component.scss'],
+  standalone: true,
+  imports: [CommonModule, MatButtonModule],
   providers: [Gamelogic]
 })
 export class GameComponent implements OnInit {
 
-  constructor(public game: Gamelogic) { }
+  game = inject(Gamelogic);
 
   ngOnInit(): void {
   }
